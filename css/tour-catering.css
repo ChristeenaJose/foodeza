@@ -358,6 +358,52 @@ section {
     margin-right: 12px;
 }
 
+#locations {
+    background: #fff;
+    color: #1a1a1a;
+}
+
+.location-copy {
+    max-width: 820px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.location-lead {
+    margin: 18px auto 0;
+    max-width: 720px;
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: #1a1a1a;
+}
+
+#locations .location-copy > p {
+    font-size: 1.1rem;
+    line-height: 1.7;
+    margin-bottom: 10px;
+}
+
+#locations .location-copy > p,
+#locations .benefits-list li,
+#locations .location-cta {
+    color: #1a1a1a;
+}
+
+#locations .location-cta a {
+    color: #cc0605;
+    text-decoration: underline;
+}
+
+.location-copy .benefits-list {
+    text-align: left;
+    margin: 24px auto 28px;
+}
+
+.location-cta {
+    font-size: 1.15rem;
+    font-weight: 700;
+}
+
 .location-tag:hover {
     transform: scale(1.05);
     border-color: var(--gold);

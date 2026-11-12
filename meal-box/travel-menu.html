@@ -59,12 +59,110 @@
             font-weight: 700;
         }
 
-        .menu-image {
-            width: 100%;
-            height: 350px;
-            object-fit: cover;
+        .menu-slider {
+            position: relative;
+            overflow: hidden;
             border-radius: 8px;
             margin-bottom: 50px;
+            background: #1a1a1a;
+        }
+
+        .menu-slider-track {
+            display: flex;
+            transition: transform 0.55s ease;
+        }
+
+        .menu-slider-slide {
+            position: relative;
+            flex: 0 0 100%;
+        }
+
+        .menu-image {
+            width: 100%;
+            height: 420px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .menu-slider-slide:first-child .menu-image {
+            object-position: center;
+        }
+
+        .menu-slider-slide:last-child .menu-image {
+            object-position: center;
+        }
+
+        .menu-slider-caption {
+            position: absolute;
+            left: 16px;
+            bottom: 16px;
+            margin: 0;
+            padding: 6px 14px;
+            border-radius: 999px;
+            background: rgba(26, 26, 26, 0.78);
+            color: #fff;
+            font-size: 0.85rem;
+            font-weight: 700;
+            letter-spacing: 0.4px;
+        }
+
+        .menu-slider-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 42px;
+            height: 42px;
+            border: 0;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.92);
+            color: #1a1a1a;
+            cursor: pointer;
+            z-index: 2;
+        }
+
+        .menu-slider-btn:hover {
+            background: #fff;
+            color: #cc0605;
+        }
+
+        .menu-slider-prev { left: 12px; }
+        .menu-slider-next { right: 12px; }
+
+        .menu-slider-dots {
+            position: absolute;
+            right: 16px;
+            bottom: 18px;
+            display: flex;
+            gap: 8px;
+            z-index: 2;
+        }
+
+        .menu-slider-dot {
+            width: 10px;
+            height: 10px;
+            padding: 0;
+            border: 0;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.55);
+            cursor: pointer;
+        }
+
+        .menu-slider-dot.is-active {
+            background: #fff;
+        }
+
+        @media (max-width: 767px) {
+            .menu-image {
+                height: 280px;
+            }
+
+            .menu-slider-btn {
+                width: 34px;
+                height: 34px;
+            }
+
+            .menu-slider-prev { left: 8px; }
+            .menu-slider-next { right: 8px; }
         }
 
         .menu-section {
@@ -152,7 +250,55 @@
                 <div class="divider mx-auto bg-gold" style="height: 2px; width: 60px; background: #d4af37;"></div>
             </div>
 
-            <img src="../images/travel_meal_box.png" alt="Travel Meal Box" class="menu-image" data-aos="zoom-in">
+            <div class="menu-slider" data-aos="zoom-in" aria-roledescription="carousel" aria-label="Travel meal packages">
+                <div class="menu-slider-track">
+                    <div class="menu-slider-slide">
+                        <img src="../images/travel_meal_box.png" alt="Foodeza chicken biriyani travel meal box" class="menu-image">
+                        <p class="menu-slider-caption">Biriyani Meal Box</p>
+                    </div>
+                    <div class="menu-slider-slide">
+                        <img src="../images/travel-breakfast-box.jpg?v=2" alt="Packed Foodeza breakfast boxes with appam and curry" class="menu-image">
+                        <p class="menu-slider-caption">Breakfast Package</p>
+                    </div>
+                </div>
+                <button type="button" class="menu-slider-btn menu-slider-prev" aria-label="Previous photo">
+                    <i class="fas fa-chevron-left" aria-hidden="true"></i>
+                </button>
+                <button type="button" class="menu-slider-btn menu-slider-next" aria-label="Next photo">
+                    <i class="fas fa-chevron-right" aria-hidden="true"></i>
+                </button>
+                <div class="menu-slider-dots">
+                    <button type="button" class="menu-slider-dot is-active" aria-label="Show biriyani meal box" aria-current="true"></button>
+                    <button type="button" class="menu-slider-dot" aria-label="Show breakfast package"></button>
+                </div>
+            </div>
+
+            <!-- Breakfast -->
+            <div class="menu-section" data-aos="fade-up">
+                <h2 class="section-title">Breakfast</h2>
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="item-container text-start ps-md-4 border-end">
+                            <div class="item-name">🍗 Non-Veg Breakfast</div>
+                            <ul class="list-unstyled item-details ms-0">
+                                <li>• PallaAppam</li>
+                                <li>• Mutta Curry</li>
+                                <li>• Tea</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="item-container text-start ps-md-4">
+                            <div class="item-name">🌱 Veg Breakfast</div>
+                            <ul class="list-unstyled item-details ms-0">
+                                <li>• PallaAppam</li>
+                                <li>• Veg Curuma</li>
+                                <li>• Tea</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
 
             <!-- Standard Selection -->
             <div class="menu-section" data-aos="fade-up">
@@ -163,7 +309,7 @@
                             <div class="item-name">🍗 Chicken Biriyani Bundle</div>
                             <ul class="list-unstyled item-details ms-0">
                                 <li>• Authentic Chicken Biriyani</li>
-                                <li>• Butter Chicken Curry</li>
+                                <li>• Butter Chicken / Chicken 65</li>
                                 <li>• Fresh Salad & Pickle</li>
                             </ul>
                         </div>
@@ -173,7 +319,7 @@
                             <div class="item-name">🌱 Vegetable Biriyani Bundle</div>
                             <ul class="list-unstyled item-details ms-0">
                                 <li>• Fragrant Vegetable Biriyani</li>
-                                <li>• Paneer Butter Masala</li>
+                                <li>• Paneer Butter Masala / Chili Gobi</li>
                                 <li>• Fresh Salad & Pickle</li>
                             </ul>
                         </div>
@@ -192,9 +338,9 @@
                                 <li><strong>Starter:</strong> Chicken Cutlet & Salad</li>
                                 <li class="mt-2 text-dark fw-bold pe-2"><strong>Main Course:</strong></li>
                                 <li class="ps-3">• Authentic Chicken Biriyani</li>
-                                <li class="ps-3">• Butter Chicken Curry</li>
+                                <li class="ps-3">• Butter Chicken / Chicken 65</li>
                                 <li class="ps-3">• Fresh Salad & Pickle</li>
-                                <li class="mt-2"><strong>Dessert:</strong> Mango Lassi</li>
+                                <li class="mt-2"><strong>Dessert:</strong> Mango Lassi / Payasam</li>
                             </ul>
                         </div>
                     </div>
@@ -205,9 +351,9 @@
                                 <li><strong>Starter:</strong> Veg Cutlet & Salad</li>
                                 <li class="mt-2 text-dark fw-bold pe-2"><strong>Main Course:</strong></li>
                                 <li class="ps-3">• Vegetable Biriyani</li>
-                                <li class="ps-3">• Paneer Butter Masala</li>
+                                <li class="ps-3">• Paneer Butter Masala / Chili Gobi</li>
                                 <li class="ps-3">• Fresh Salad & Pickle</li>
-                                <li class="mt-2"><strong>Dessert:</strong> Mango Lassi</li>
+                                <li class="mt-2"><strong>Dessert:</strong> Mango Lassi / Payasam</li>
                             </ul>
                         </div>
                     </div>
@@ -240,6 +386,62 @@
         <a href="https://forms.gle/8ueUUB2KLP9kPpDHA" target="_blank" class="btn btn-danger w-100 py-3 fw-bold">Select
             Menu for Group</a>
     </div>
+
+    <script>
+        (function () {
+            const root = document.querySelector('.menu-slider');
+            if (!root) return;
+            const track = root.querySelector('.menu-slider-track');
+            const slides = root.querySelectorAll('.menu-slider-slide');
+            const dots = root.querySelectorAll('.menu-slider-dot');
+            let index = 0;
+            let timer;
+            let startX = 0;
+
+            function go(next) {
+                index = (next + slides.length) % slides.length;
+                track.style.transform = 'translateX(-' + (index * 100) + '%)';
+                dots.forEach(function (dot, i) {
+                    const active = i === index;
+                    dot.classList.toggle('is-active', active);
+                    if (active) dot.setAttribute('aria-current', 'true');
+                    else dot.removeAttribute('aria-current');
+                });
+            }
+
+            function start() {
+                clearInterval(timer);
+                timer = setInterval(function () { go(index + 1); }, 5000);
+            }
+
+            root.querySelector('.menu-slider-prev').addEventListener('click', function () {
+                go(index - 1);
+                start();
+            });
+            root.querySelector('.menu-slider-next').addEventListener('click', function () {
+                go(index + 1);
+                start();
+            });
+            dots.forEach(function (dot, i) {
+                dot.addEventListener('click', function () {
+                    go(i);
+                    start();
+                });
+            });
+            root.addEventListener('mouseenter', function () { clearInterval(timer); });
+            root.addEventListener('mouseleave', start);
+            root.addEventListener('touchstart', function (event) {
+                startX = event.changedTouches[0].clientX;
+            }, { passive: true });
+            root.addEventListener('touchend', function (event) {
+                const delta = event.changedTouches[0].clientX - startX;
+                if (Math.abs(delta) < 40) return;
+                go(delta < 0 ? index + 1 : index - 1);
+                start();
+            }, { passive: true });
+            start();
+        })();
+    </script>
 
 </body>
 
