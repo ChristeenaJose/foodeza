@@ -160,6 +160,13 @@ body {
     font-weight: 700;
 }
 
+.ft-notice-bar a {
+    margin-left: 8px;
+    color: #9a1c1c;
+    font-weight: 700;
+    text-decoration: underline;
+}
+
 body.has-ft-notice {
     padding-top: 140px;
 }

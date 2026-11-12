@@ -150,6 +150,9 @@ ul{
 .site-notice-link:hover{
   color: #6d1010;
 }
+body:has(.site-notice-bar) .header{
+  top: 44px;
+}
 .header-top{
   background-color: transparent;
   padding: 12px 0px 0px;

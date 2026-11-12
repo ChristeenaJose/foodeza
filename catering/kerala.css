@@ -128,6 +128,10 @@ h1, h2, h3, .kz-display {
 }
 
 /* Header */
+body:has(.site-notice-bar) .kz-header {
+  top: 44px;
+}
+
 .kz-header {
   position: sticky;
   top: 0;

@@ -94,6 +94,10 @@ h4,
     position: relative;
 }
 
+body:has(.site-notice-bar) .header-main {
+    top: 44px;
+}
+
 .header-main {
     background: rgba(255, 255, 255, 0.95);
     backdrop-filter: blur(10px);
