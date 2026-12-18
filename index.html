@@ -152,9 +152,29 @@
 
   <!--header start-->
   <div class="site-notice-bar" role="status" style="position:sticky;top:0;z-index:1100;background:#ffe566;color:#1a1a1a;text-align:center;padding:10px 16px;font-size:14px;font-weight:500;line-height:1.45;border-bottom:1px solid rgba(0,0,0,.08);">
-    Christmas Lunch Box pre-booking is open.
-    <a href="Christmas/" class="site-notice-link" style="margin-left:8px;color:#9a1c1c;font-weight:700;text-decoration:underline;">Pre-book now</a>
+    We are on vacation from 25 December until 25 January. Christmas offers are not available this year.
   </div>
+  <div id="vacation-popup" role="dialog" aria-modal="true" aria-labelledby="vacation-title" hidden style="position:fixed;inset:0;z-index:1200;background:rgba(26,26,26,.55);align-items:center;justify-content:center;padding:20px;">
+    <div style="max-width:440px;width:100%;background:#fff;border-radius:16px;padding:28px 24px;text-align:center;box-shadow:0 16px 40px rgba(0,0,0,.2);">
+      <p style="margin:0 0 8px;color:#cc0605;font-weight:700;letter-spacing:.4px;">VACATION NOTICE</p>
+      <h2 id="vacation-title" style="margin:0 0 12px;font-size:1.6rem;color:#1a1a1a;">We are away this Christmas</h2>
+      <p style="margin:0 0 20px;color:#1a1a1a;line-height:1.5;">We are on vacation from 25 December until 25 January. Christmas offers are not available this year.</p>
+      <button type="button" id="vacation-close" style="background:#cc0605;color:#fff;border:0;border-radius:999px;padding:12px 28px;font-weight:700;cursor:pointer;">OK</button>
+    </div>
+  </div>
+  <script>
+    (function () {
+      var key = "foodezaVacationNotice2026";
+      var popup = document.getElementById("vacation-popup");
+      if (!popup || sessionStorage.getItem(key)) return;
+      popup.hidden = false;
+      popup.style.display = "flex";
+      document.getElementById("vacation-close").addEventListener("click", function () {
+        popup.remove();
+        sessionStorage.setItem(key, "1");
+      });
+    })();
+  </script>
 <div class="header-top">
     <div class="container">
       <div class="row">
@@ -565,7 +585,7 @@
           <div class="service-content">
             Celebrate Christmas with the authentic flavors of Kerala and South India. From spicy curries and festive
             biryanis to sweet delights and warming masala tea, our food truck brings the perfect taste and heat for the
-            cold winter season. Foodeza makes every holiday gathering merry, cozy, and unforgettable.
+            cold winter season. Christmas catering is not available this year. We are on vacation from 25 December until 25 January.
           </div>
         </div>
         <div class="col-lg-6 col-sm-12 service-box">

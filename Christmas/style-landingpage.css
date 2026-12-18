@@ -1456,6 +1456,14 @@ font-weight: 600;
   color: #fff;
 }
 
+.xmas-landing-root .xmas-preorder.is-disabled,
+.xmas-landing-root .xmas-preorder.is-disabled:hover {
+  background: #b9b9b9;
+  color: #fff;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
 .xmas-landing-root .xmas-preorder:focus-visible,
 .xmas-landing-root .xmas-hero-btn:focus-visible {
   outline: 3px solid #e2c020 !important;
